@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dheeraj Naik — Cloud &amp; DevOps Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --border: #1e1e1e;
+            --accent: #e8ff3c;
+            --accent2: #ff4d2e;
+            --text: #f0ede8;
+            --muted: #555555;
+            --mid: #888888;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* CUSTOM CURSOR */
+        .cursor {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background 0.2s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor.hover {
+            width: 40px;
+            height: 40px;
+            background: var(--accent2);
+        }
+
+        /* NOISE OVERLAY */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.4;
+        }
+
+        /* HEADER / NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--mid);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--mid);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            padding: 120px 40px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-text {
+            position: absolute;
+            top: 50%;
+            left: -20px;
+            transform: translateY(-50%);
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(120px, 20vw, 280px);
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(232, 255, 60, 0.04);
+            letter-spacing: -0.04em;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: end;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(48px, 7vw, 96px);
+            line-height: 0.92;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+        }
+
+        h1 .accent {
+            color: var(--accent);
+        }
+
+        h1 .line-break {
+            display: block;
+        }
+
+        .hero-right {
+            padding-bottom: 8px;
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--mid);
+            margin-bottom: 40px;
+            max-width: 380px;
+        }
+
+        .hero-desc strong {
+            color: var(--text);
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid;
+            transition: all 0.2s;
+            cursor: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--mid);
+            border-color: var(--border);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: var(--mid);
+        }
+
+        .hero-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-location {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero-scroll {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scroll-line {
+            width: 40px;
+            height: 1px;
+            background: var(--muted);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollLine {
+
+            0%,
+            100% {
+                width: 40px;
+            }
+
+            50% {
+                width: 20px;
+            }
+        }
+
+        /* SECTION STRUCTURE */
+        section {
+            padding: 100px 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(32px, 4vw, 56px);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .section-count {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--mid);
+            margin-bottom: 20px;
+        }
+
+        .about-text strong {
+            color: var(--text);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .stat-item {
+            background: var(--surface);
+            padding: 28px 24px;
+        }
+
+        .stat-num {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 36px;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .skill-category {
+            background: var(--surface);
+            padding: 32px 28px;
+        }
+
+        .skill-cat-label {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            margin-bottom: 16px;
+        }
+
+        .skill-cat-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border: 1px solid var(--border);
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            color: var(--mid);
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* PROJECTS */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .project-item {
+            background: var(--surface);
+            padding: 40px 40px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 40px;
+            align-items: center;
+            transition: background 0.2s;
+            cursor: none;
+        }
+
+        .project-item:hover {
+            background: #161616;
+        }
+
+        .project-item:hover .project-arrow {
+            color: var(--accent);
+            transform: rotate(45deg);
+        }
+
+        .project-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            min-width: 32px;
+        }
+
+        .project-body {}
+
+        .project-type {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .project-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: var(--mid);
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tech-pill {
+            padding: 3px 8px;
+            background: var(--border);
+            font-size: 10px;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+
+        .project-arrow {
+            font-size: 20px;
+            color: var(--muted);
+            transition: all 0.3s;
+        }
+
+        /* CERTIFICATIONS */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .cert-item {
+            background: var(--surface);
+            padding: 28px 24px;
+            transition: background 0.2s;
+        }
+
+        .cert-item:hover {
+            background: #161616;
+        }
+
+        .cert-provider {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            margin-bottom: 10px;
+        }
+
+        .cert-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .cert-date {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+        }
+
+        /* EDUCATION */
+        .edu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .edu-item {
+            background: var(--surface);
+            padding: 36px 40px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .edu-degree {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .edu-school {
+            font-size: 13px;
+            color: var(--mid);
+            margin-bottom: 8px;
+        }
+
+        .edu-location {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+        }
+
+        .edu-meta {
+            text-align: right;
+        }
+
+        .edu-period {
+            font-size: 12px;
+            color: var(--accent);
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .edu-cgpa {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .edu-cgpa-label {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-headline {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(40px, 5vw, 72px);
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .contact-headline span {
+            color: var(--accent);
+        }
+
+        .contact-text {
+            font-size: 14px;
+            color: var(--mid);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .contact-link {
+            background: var(--surface);
+            padding: 20px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text);
+            transition: background 0.2s;
+            cursor: none;
+        }
+
+        .contact-link:hover {
+            background: #161616;
+        }
+
+        .contact-link:hover .link-label {
+            color: var(--accent);
+        }
+
+        .link-type {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .link-label {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .link-arrow {
+            color: var(--muted);
+            font-size: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+        }
+
+        /* MARQUEE */
+        .marquee-section {
+            padding: 24px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            background: var(--accent);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 0;
+            animation: marquee 18s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-item {
+            padding: 0 32px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #000;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .marquee-item::after {
+            content: '●';
+            font-size: 6px;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ANIMATIONS */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav {
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 20px 40px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-item {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .edu-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .edu-meta {
+                text-align: left;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .certs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">DN</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Open to internships
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg-text">CLOUD</div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-eyebrow">4th Year ISE Student @ NMIT Bangalore</div>
+                <h1>
+                    <span class="line-break">Dheeraj</span>
+                    <span class="line-break accent">Naik</span>
+                </h1>
+            </div>
+            <div class="hero-right">
+                <p class="hero-desc">
+                    <strong>Cloud & DevOps engineer in training.</strong> Deploying on AWS & GCP, provisioning infra with Terraform, and building CI/CD pipelines. 4th year ISE student at NMIT — based in Bengaluru, targeting cloud & DevOps internships.
+                </p>
+                <div class="cta-group">
+                    <a href="#contact" class="btn btn-primary">Get in Touch ↗</a>
+                    <a href="#projects" class="btn btn-ghost">View Projects</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-footer">
+            <div class="hero-location">📍 Bengaluru, Karnataka</div>
+            <div class="hero-scroll">
+                <div class="scroll-line"></div> Scroll to explore
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <span class="marquee-item">AWS EC2 / S3 / IAM</span>
+            <span class="marquee-item">Google Cloud Platform</span>
+            <span class="marquee-item">Terraform</span>
+            <span class="marquee-item">Docker</span>
+            <span class="marquee-item">CI/CD Pipelines</span>
+            <span class="marquee-item">Linux / Bash</span>
+            <span class="marquee-item">CloudWatch</span>
+            <span class="marquee-item">VPC / Networking</span>
+            <span class="marquee-item">Python</span>
+            <span class="marquee-item">GitHub Actions</span>
+            <span class="marquee-item">AWS EC2 / S3 / IAM</span>
+            <span class="marquee-item">Google Cloud Platform</span>
+            <span class="marquee-item">Terraform</span>
+            <span class="marquee-item">Docker</span>
+            <span class="marquee-item">CI/CD Pipelines</span>
+            <span class="marquee-item">Linux / Bash</span>
+            <span class="marquee-item">CloudWatch</span>
+            <span class="marquee-item">VPC / Networking</span>
+            <span class="marquee-item">Python</span>
+            <span class="marquee-item">GitHub Actions</span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-header fade-up">
+            <div>
+                <div class="section-label">01 — About</div>
+                <h2>Who I Am</h2>
+            </div>
+            <div class="section-count">B.E. ISE · 4th Year · 2024–2027</div>
+        </div>
+        <div class="about-grid fade-up">
+            <div class="about-text">
+                <p>
+                    I'm a <strong>4th-year Information Science Engineering student at NMIT, Bangalore</strong>, specialising in <strong>Cloud Infrastructure, DevOps, and AWS</strong>. My background started in Electronics & Communication — I built autonomous robotic vehicles — and has since evolved into provisioning cloud infrastructure, designing CI/CD pipelines, and deploying production-grade systems.
+                </p>
+                <p>
+                    I hold <strong>AWS Academy certifications</strong> in Cloud Foundations and Cloud Architecting, plus Google Cloud credentials. I work hands-on with <strong>EC2, S3, IAM, VPC, CloudWatch, Terraform, and GitHub Actions</strong> — infrastructure as code, not just theory.
+                </p>
+                <p>
+                    Currently seeking a <strong>Cloud / DevOps internship</strong> where I can contribute to real AWS infrastructure, automate deployments, and help teams ship faster. Bangalore-based, available immediately.
+                </p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-num">7</span>
+                    <span class="stat-label">Certifications</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">2</span>
+                    <span class="stat-label">Cloud Platforms</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">3+</span>
+                    <span class="stat-label">Live Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">8.76</span>
+                    <span class="stat-label">Diploma CGPA</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">6.39</span>
+                    <span class="stat-label">B.E. CGPA</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-header fade-up">
+            <div>
+                <div class="section-label">02 — Skills</div>
+                <h2>Technical Stack</h2>
+            </div>
+        </div>
+        <div class="skills-grid fade-up">
+            <div class="skill-category">
+                <div class="skill-cat-label">Languages</div>
+                <div class="skill-cat-title">Programming</div>
+                <div class="skill-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">R</span>
+                    <span class="tag">C</span>
+                    <span class="tag">Dart</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <div class="skill-cat-label">AWS Core Services</div>
+                <div class="skill-cat-title">Amazon Web Services</div>
+                <div class="skill-tags">
+                    <span class="tag">EC2</span>
+                    <span class="tag">S3</span>
+                    <span class="tag">IAM</span>
+                    <span class="tag">VPC</span>
+                    <span class="tag">CloudWatch</span>
+                    <span class="tag">Lambda</span>
+                    <span class="tag">CloudFormation</span>
+                    <span class="tag">Auto Scaling</span>
+                    <span class="tag">ELB</span>
+                    <span class="tag">RDS</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <div class="skill-cat-label">DevOps & IaC</div>
+                <div class="skill-cat-title">DevOps Toolchain</div>
+                <div class="skill-tags">
+                    <span class="tag">Terraform</span>
+                    <span class="tag">GitHub Actions</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">CI/CD Pipelines</span>
+                    <span class="tag">Linux / Bash</span>
+                    <span class="tag">Git</span>
+                    <span class="tag">n8n</span>
+                    <span class="tag">GCP</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <div class="skill-cat-label">Machine Learning</div>
+                <div class="skill-cat-title">ML & Data</div>
+                <div class="skill-tags">
+                    <span class="tag">scikit-learn</span>
+                    <span class="tag">TabNet</span>
+                    <span class="tag">SHAP</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">Matplotlib</span>
+                    <span class="tag">EDA</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <div class="skill-cat-label">Concepts</div>
+                <div class="skill-cat-title">Coursework</div>
+                <div class="skill-tags">
+                    <span class="tag">DSA</span>
+                    <span class="tag">DBMS</span>
+                    <span class="tag">OS</span>
+                    <span class="tag">Networks</span>
+                    <span class="tag">SDLC</span>
+                    <span class="tag">Software Eng.</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <div class="skill-cat-label">Communication</div>
+                <div class="skill-cat-title">Languages</div>
+                <div class="skill-tags">
+                    <span class="tag">Kannada (Native)</span>
+                    <span class="tag">English (Fluent)</span>
+                    <span class="tag">Hindi (Fluent)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-header fade-up">
+            <div>
+                <div class="section-label">03 — Projects</div>
+                <h2>Selected Work</h2>
+            </div>
+            <div class="section-count">3 Projects</div>
+        </div>
+        <div class="projects-list fade-up">
+
+            <div class="project-item">
+                <div class="project-num">01</div>
+                <div class="project-body">
+                    <div class="project-type">Academic — B.E. NMIT · 2025–Present</div>
+                    <div class="project-title">CKD Early Detection using Explainable Deep Learning</div>
+                    <div class="project-desc">
+                        Built a machine learning pipeline for CKD diagnosis using TabNet, MLP, and ResNet architectures.
+                        Applied SHAP for model explainability, ROC curve analysis, and confusion matrix evaluation.
+                        Preprocessed clinical datasets with normalization and feature engineering.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">TabNet</span>
+                        <span class="tech-pill">SHAP</span>
+                        <span class="tech-pill">scikit-learn</span>
+                        <span class="tech-pill">Google Colab</span>
+                    </div>
+                </div>
+                <div class="project-arrow">↗</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-num">02</div>
+                <div class="project-body">
+                    <div class="project-type">Full-Stack Web App · 2025</div>
+                    <div class="project-title">BloodBridge — Blood Donor Platform</div>
+                    <div class="project-desc">
+                        Full-stack React web application connecting blood donors, hospitals, and blood banks. Features
+                        Hospital Dashboard, Donor Dashboard, and Donor Settings. Built sequentially across 11 pages with
+                        a component-based architecture.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-pill">React</span>
+                        <span class="tech-pill">JavaScript</span>
+                        <span class="tech-pill">CSS</span>
+                        <span class="tech-pill">REST API</span>
+                    </div>
+                </div>
+                <div class="project-arrow">↗</div>
+            </div>
+
+
+
+            <div class="project-item">
+                <div class="project-num">03</div>
+                <div class="project-body">
+                    <div class="project-type">Diploma Final Project · 2023–2024</div>
+                    <div class="project-title">Automatic Guided Vehicle with Pick & Place Arm</div>
+                    <div class="project-desc">
+                        Autonomous guided vehicle using IR and ultrasonic sensors for real-time navigation. Integrated a
+                        robotic arm for pick-and-place operations. Programmed microcontroller logic for obstacle
+                        detection and path following.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-pill">Embedded C</span>
+                        <span class="tech-pill">Microcontroller</span>
+                        <span class="tech-pill">IR Sensors</span>
+                        <span class="tech-pill">Robotics</span>
+                    </div>
+                </div>
+                <div class="project-arrow">↗</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+        <div class="section-header fade-up">
+            <div>
+                <div class="section-label">04 — Certifications</div>
+                <h2>Credentials</h2>
+            </div>
+            <div class="section-count">7 Certs</div>
+        </div>
+        <div class="certs-grid fade-up">
+            <div class="cert-item">
+                <div class="cert-provider">Google Cloud</div>
+                <div class="cert-name">Cloud Engineering Certificate</div>
+                <div class="cert-date">Jun 4, 2025</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-provider">Google Cloud</div>
+                <div class="cert-name">Cloud Computing Foundations Certificate</div>
+                <div class="cert-date">May 10, 2025</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-provider">Amazon Web Services</div>
+                <div class="cert-name">AWS Academy — Cloud Architecting</div>
+                <div class="cert-date">Nov 3, 2025</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-provider">Amazon Web Services</div>
+                <div class="cert-name">AWS Academy — Cloud Foundations</div>
+                <div class="cert-date">Oct 6, 2025</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-provider">Cisco Networking Academy</div>
+                <div class="cert-name">Networking Basics</div>
+                <div class="cert-date">Nov 3, 2025</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-provider">Simplilearn</div>
+                <div class="cert-name">SQL Certification Course</div>
+                <div class="cert-date">Mar 25, 2026</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-provider">Simplilearn</div>
+                <div class="cert-name">Python Refresher with AI</div>
+                <div class="cert-date">Mar 11, 2026</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="section-header fade-up">
+            <div>
+                <div class="section-label">05 — Education</div>
+                <h2>Academic Background</h2>
+            </div>
+        </div>
+        <div class="edu-grid fade-up">
+            <div class="edu-item">
+                <div>
+                    <div class="edu-degree">B.E. — Information Science & Engineering</div>
+                    <div class="edu-school">Nitte Meenakshi Institute of Technology (NMIT)</div>
+                    <div class="edu-location">Bengaluru, Karnataka</div>
+                </div>
+                <div class="edu-meta">
+                    <div class="edu-period">Sep 2024 — Jul 2027</div>
+                    <div class="edu-cgpa">6.39</div>
+                    <div class="edu-cgpa-label">CGPA</div>
+                </div>
+            </div>
+            <div class="edu-item">
+                <div>
+                    <div class="edu-degree">Diploma — Electronics & Communication Engineering</div>
+                    <div class="edu-school">R.N. Shetty Polytechnic</div>
+                    <div class="edu-location">Sirsi, Karnataka</div>
+                </div>
+                <div class="edu-meta">
+                    <div class="edu-period">Nov 2021 — May 2024</div>
+                    <div class="edu-cgpa">8.76</div>
+                    <div class="edu-cgpa-label">CGPA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-grid fade-up">
+            <div>
+                <div class="section-label">06 — Contact</div>
+                <div class="contact-headline">
+                    Let's<br><span>work</span><br>together.
+                </div>
+                <p class="contact-text">
+                    Open to Cloud &amp; DevOps internships, AWS infrastructure roles, and automation projects.
+                    Bangalore-based, available immediately.
+                </p>
+                <a href="mailto:dheerajnaik259@gmail.com" class="btn btn-primary" style="display:inline-flex;">
+                    dheerajnaik259@gmail.com ↗
+                </a>
+            </div>
+            <div class="contact-links">
+                <a href="mailto:dheerajnaik259@gmail.com" class="contact-link">
+                    <div>
+                        <div class="link-type">Email</div>
+                        <div class="link-label">dheerajnaik259@gmail.com</div>
+                    </div>
+                    <div class="link-arrow">↗</div>
+                </a>
+                <a href="https://linkedin.com/in/dheeraj-naik-a3027035b" target="_blank" class="contact-link">
+                    <div>
+                        <div class="link-type">LinkedIn</div>
+                        <div class="link-label">dheeraj-naik-a3027035b</div>
+                    </div>
+                    <div class="link-arrow">↗</div>
+                </a>
+                <a href="tel:+917348915736" class="contact-link">
+                    <div>
+                        <div class="link-type">Phone</div>
+                        <div class="link-label">+91 7348 915 736</div>
+                    </div>
+                    <div class="link-arrow">↗</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-name">Dheeraj Naik</div>
+        <div class="footer-copy">© 2026 — Built with zero templates</div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('a, button, .project-item, .contact-link').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
